@@ -1,0 +1,229 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GYMFIT | Premium Dashboard</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{background:#0b0b16;color:white}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:245px;background:#121225;padding:30px 20px;border-right:1px solid #292943;flex-shrink:0}
+.logo{font-size:26px;font-weight:800;color:#b58aff;margin-bottom:45px}
+.logo span{color:white}
+.nav-title{color:#777792;font-size:11px;letter-spacing:2px;margin:25px 10px 12px}
+.nav-link{display:block;text-decoration:none;color:#b9b9cc;padding:13px 14px;margin-bottom:8px;border-radius:10px;transition:.3s}
+.nav-link:hover,.nav-link.active{background:linear-gradient(90deg,#7545cf,#a45cff);color:white}
+.main{flex:1;padding:35px;min-width:0}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:32px}
+.topbar h1{font-size:30px}
+.topbar p{color:#9292aa;margin-top:7px}
+.profile{background:#19192e;padding:12px 18px;border:1px solid #343450;border-radius:12px;color:#c7a5ff}
+.welcome{background:linear-gradient(110deg,#47258b,#8b48d7,#42247b);border-radius:18px;padding:30px;margin-bottom:28px;box-shadow:0 10px 35px #7545cf25}
+.welcome h2{font-size:25px;margin-bottom:10px}
+.welcome p{color:#e1d4ff}
+.section-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.section-heading h2{font-size:21px}
+.section-heading span{color:#9999b3;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px;margin-bottom:35px}
+.stat-card{background:#17172b;border:1px solid #2d2d49;border-radius:16px;padding:23px;transition:.3s}
+.stat-card:hover{transform:translateY(-5px);border-color:#a45cff}
+.stat-icon{font-size:27px;margin-bottom:15px}
+.stat-card p{color:#9999b3;font-size:14px}
+.stat-card h2{font-size:30px;margin-top:8px;color:#c49aff}
+.modules{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:17px;margin-bottom:35px}
+.module{background:#17172b;border:1px solid #2c2c48;padding:22px;border-radius:15px;text-decoration:none;color:white;transition:.3s}
+.module:hover{transform:translateY(-4px);border-color:#a45cff;background:#20203a}
+.module .icon{font-size:27px;margin-bottom:13px}
+.module h3{font-size:17px;margin-bottom:8px}
+.module p{font-size:13px;color:#9999b3}
+.module small{display:inline-block;margin-top:15px;color:#c49aff}
+.database{background:#17172b;border:1px solid #2c2c48;border-radius:16px;padding:23px}
+.search{width:100%;max-width:320px;background:#101020;border:1px solid #343450;padding:12px 15px;color:white;border-radius:9px;outline:none;margin-bottom:20px}
+.table-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.table-item{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#202039;border:1px solid #343450;padding:15px;border-radius:10px;color:#e4dcf5;text-decoration:none;transition:.2s}
+.table-item:hover{border-color:#a45cff;background:#292044}
+.table-count{color:#c49aff;font-weight:bold}
+.empty{color:#9999b3;padding:15px 0}
+.footer{text-align:center;color:#77778f;padding:30px 0 10px;font-size:13px}
+@media(max-width:750px){
+.sidebar{width:75px;padding:25px 10px}
+.logo{font-size:13px;margin-bottom:30px}
+.nav-title{display:none}
+.nav-link{font-size:12px;padding:12px 5px;text-align:center}
+.main{padding:20px 13px}
+.topbar h1{font-size:23px}
+.profile{display:none}
+}
+</style>
+</head>
+
+<body>
+<div class="layout">
+
+<aside class="sidebar">
+    <div class="logo">GYM<span>FIT.</span></div>
+
+    <div class="nav-title">MAIN MENU</div>
+    <a href="/" class="nav-link active">🏠 Dashboard</a>
+    <a href="/table/members" class="nav-link">👥 Members</a>
+    <a href="/table/memberships" class="nav-link">💳 Memberships</a>
+    <a href="/table/attendance" class="nav-link">📅 Attendance</a>
+    <a href="/table/payments" class="nav-link">💰 Payments</a>
+
+    <div class="nav-title">MANAGEMENT</div>
+    <a href="/table/equipment" class="nav-link">🏋️ Equipment</a>
+    <a href="/table/exercises" class="nav-link">💪 Exercises</a>
+    <a href="/table/maintenance" class="nav-link">🔧 Maintenance</a>
+    <a href="/table/membership_plans" class="nav-link">📋 Plans</a>
+
+    <div class="nav-title">SMART TOOLS</div>
+    <a href="/ai" class="nav-link">🤖 AI Assistant</a>
+</aside>
+
+<main class="main">
+
+    <div class="topbar">
+        <div>
+            <h1>Dashboard</h1>
+            <p>Welcome to your Gym Management System</p>
+        </div>
+        <div class="profile">⚡ Admin Panel</div>
+    </div>
+
+    <section class="welcome">
+        <h2>Welcome to GYM FIT! 👋</h2>
+        <p>Manage your gym, members, memberships and records from one place.</p>
+    </section>
+
+    <div class="section-heading">
+        <h2>System Overview</h2>
+        <span>Live database records</span>
+    </div>
+
+    <section class="stats">
+        <div class="stat-card">
+            <div class="stat-icon">👥</div>
+            <p>Total Members</p>
+            <h2>{{ counts.get('members', 0) }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">💳</div>
+            <p>Membership Plans</p>
+            <h2>{{ counts.get('membership_plans', 0) }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">📅</div>
+            <p>Attendance Records</p>
+            <h2>{{ counts.get('attendance', 0) }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">💰</div>
+            <p>Payment Records</p>
+            <h2>{{ counts.get('payments', 0) }}</h2>
+        </div>
+    </section>
+
+    <div class="section-heading">
+        <h2>Quick Access</h2>
+        <span>Manage your gym modules</span>
+    </div>
+
+    <section class="modules">
+        <a href="/table/members" class="module">
+            <div class="icon">👥</div>
+            <h3>Members</h3>
+            <p>View and manage gym members.</p>
+            <small>Open Module →</small>
+        </a>
+
+        <a href="/table/memberships" class="module">
+            <div class="icon">💳</div>
+            <h3>Memberships</h3>
+            <p>Manage member subscriptions.</p>
+            <small>Open Module →</small>
+        </a>
+
+        <a href="/table/attendance" class="module">
+            <div class="icon">📅</div>
+            <h3>Attendance</h3>
+            <p>Track gym attendance records.</p>
+            <small>Open Module →</small>
+        </a>
+
+        <a href="/table/payments" class="module">
+            <div class="icon">💰</div>
+            <h3>Payments</h3>
+            <p>View payment information.</p>
+            <small>Open Module →</small>
+        </a>
+
+        <a href="/table/equipment" class="module">
+            <div class="icon">🏋️</div>
+            <h3>Equipment</h3>
+            <p>Manage gym equipment details.</p>
+            <small>Open Module →</small>
+        </a>
+
+        <a href="/table/exercises" class="module">
+            <div class="icon">💪</div>
+            <h3>Exercises</h3>
+            <p>Explore exercise records.</p>
+            <small>Open Module →</small>
+        </a>
+
+        <a href="/ai" class="module">
+            <div class="icon">🤖</div>
+            <h3>AI Assistant</h3>
+            <p>Ask questions to your GymFit chatbot.</p>
+            <small>Chat Now →</small>
+        </a>
+    </section>
+
+    <div class="section-heading">
+        <h2>Database Tables</h2>
+        <span>{{ tables|length }} tables connected</span>
+    </div>
+
+    <section class="database">
+        <input type="text" class="search" id="tableSearch"
+               placeholder="Search database tables..." onkeyup="searchTables()">
+
+        <div class="table-list" id="tableList">
+            {% for table in tables %}
+            <a class="table-item" href="{{ url_for('view_table', table_name=table) }}">
+                <span>🗂️ {{ table.replace('_', ' ')|title }}</span>
+                <span class="table-count">{{ counts.get(table, 0) }}</span>
+            </a>
+            {% else %}
+            <p class="empty">No database tables found.</p>
+            {% endfor %}
+        </div>
+    </section>
+
+    <div class="footer">
+        GYM FIT Management System | DBMS Project | KR Mangalam University
+    </div>
+
+</main>
+</div>
+
+<script>
+function searchTables() {
+    const filter = document.getElementById("tableSearch").value.toLowerCase();
+    const items = document.querySelectorAll(".table-item");
+
+    items.forEach(function(item) {
+        const text = item.textContent.toLowerCase();
+        item.style.display = text.includes(filter) ? "flex" : "none";
+    });
+}
+</script>
+
+</body>
+</html>

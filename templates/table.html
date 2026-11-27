@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GYMFIT | {{ table_name.replace('_',' ')|title }}</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{background:#0b0b16;color:white}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:245px;background:#121225;padding:30px 20px;border-right:1px solid #292943;flex-shrink:0;position:fixed;height:100vh;overflow-y:auto}
+.logo{font-size:26px;font-weight:800;color:#b58aff;margin-bottom:45px}
+.logo span{color:white}
+.nav-title{color:#777792;font-size:11px;letter-spacing:2px;margin:25px 10px 12px}
+.nav-link{display:block;text-decoration:none;color:#b9b9cc;padding:13px 14px;margin-bottom:8px;border-radius:10px;transition:.3s}
+.nav-link:hover,.nav-link.active{background:linear-gradient(90deg,#7545cf,#a45cff);color:white}
+.main{flex:1;padding:35px;margin-left:245px;min-width:0}
+.topbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;margin-bottom:30px}
+.topbar h1{font-size:30px}
+.topbar p{color:#94a3b8;margin-top:8px}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn{padding:12px 19px;border-radius:10px;text-decoration:none;border:0;color:white;font-weight:600;cursor:pointer;display:inline-block;font-size:14px}
+.primary{background:linear-gradient(110deg,#9333ea,#2563eb);box-shadow:0 5px 20px #6d28d944}
+.secondary{background:#26334d}
+.hero{padding:25px;border-radius:18px;background:linear-gradient(115deg,#31206b,#153d70,#123e50);margin-bottom:25px;border:1px solid #4c4386}
+.hero h2{font-size:22px;margin-bottom:9px}
+.hero p{color:#dbeafe}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px;margin-bottom:25px}
+.stat{background:#17172b;border:1px solid #2d2d49;padding:22px;border-radius:16px}
+.stat p{color:#9999b3;font-size:13px}
+.stat h2{font-size:27px;margin-top:10px;color:#c49aff}
+.panel{background:#17172b;border:1px solid #2c2c48;border-radius:17px;padding:22px}
+.panel-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px;margin-bottom:15px}
+.search{background:#0b1428;border:1px solid #40506c;border-radius:10px;padding:13px 15px;color:white;width:270px;max-width:100%;outline:none}
+.table-wrap{overflow-x:auto}
+table{width:100%;min-width:650px;border-collapse:collapse}
+th{background:#202e4b;color:#b9c8e6;text-align:left;padding:16px;font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+td{padding:15px 16px;border-bottom:1px solid #252d45;color:#dbeafe;font-size:13px}
+tbody tr:hover{background:#1b2942}
+.badge{display:inline-block;padding:5px 11px;border-radius:20px;font-size:11px;font-weight:700}
+.badge-active{background:#14532d;color:#86efac}
+.badge-inactive{background:#451a03;color:#fdba74}
+.badge-expired{background:#450a0a;color:#fca5a5}
+.edit-btn{color:#38bdf8;text-decoration:none;font-weight:700;margin-right:12px;font-size:13px}
+.edit-btn:hover{color:#7dd3fc}
+.delete-btn{background:#991b1b;color:white;border:0;border-radius:7px;padding:7px 11px;cursor:pointer;font-size:12px}
+.delete-btn:hover{background:#b91c1c}
+.flash{padding:13px 16px;border-radius:10px;margin-bottom:15px;font-size:14px}
+.flash-success{background:#14532d;color:#bbf7d0;border:1px solid #166534}
+.flash-error{background:#450a0a;color:#fca5a5;border:1px solid #991b1b}
+.flash-info{background:#1e3a5f;color:#bfdbfe;border:1px solid #1e40af}
+.empty{text-align:center;padding:55px;color:#a5b4fc}
+.empty h3{font-size:22px;margin-bottom:10px}
+.empty p{color:#6b7bad}
+/* Chatbot */
+.chat-toggle{position:fixed;right:25px;bottom:25px;width:60px;height:60px;border:0;border-radius:50%;background:linear-gradient(135deg,#9333ea,#2563eb);color:white;font-size:25px;cursor:pointer;box-shadow:0 8px 30px #7c3aed66;z-index:1000;transition:.3s}
+.chat-toggle:hover{transform:scale(1.08)}
+.chatbox{display:none;position:fixed;right:25px;bottom:100px;width:340px;max-width:calc(100vw - 35px);height:480px;max-height:70vh;background:#111c32;border:1px solid #46577c;border-radius:19px;overflow:hidden;z-index:999;box-shadow:0 15px 50px #0009}
+.chat-header{background:linear-gradient(110deg,#7e22ce,#1d4ed8);padding:17px;display:flex;justify-content:space-between;align-items:center}
+.chat-header h3{font-size:15px}
+.chat-header small{color:#e0e7ff;display:block;margin-top:3px}
+.chat-close{background:transparent;border:0;color:white;font-size:22px;cursor:pointer;line-height:1}
+.chat-messages{height:300px;overflow-y:auto;padding:14px}
+.msg{max-width:88%;padding:10px 13px;border-radius:13px;margin-bottom:11px;font-size:13px;line-height:1.5}
+.msg-bot{background:#263653;color:#e0eaff;border-bottom-left-radius:3px}
+.msg-user{background:#6d28d9;color:white;margin-left:auto;border-bottom-right-radius:3px}
+.quick-qs{padding:0 12px 10px;display:flex;flex-wrap:wrap;gap:7px}
+.quick-qs button{background:#263653;border:1px solid #46577c;color:#dbeafe;padding:6px 9px;border-radius:20px;font-size:11px;cursor:pointer;transition:.2s}
+.quick-qs button:hover{background:#3b4f75}
+.chat-input{display:flex;gap:7px;padding:12px;border-top:1px solid #293954}
+.chat-input input{flex:1;min-width:0;background:#091326;color:white;border:1px solid #46577c;padding:11px;border-radius:9px;outline:none;font-size:13px}
+.chat-input button{background:#7c3aed;color:white;border:0;padding:0 14px;border-radius:9px;cursor:pointer;font-size:13px}
+@media(max-width:768px){
+  .sidebar{width:70px;padding:20px 8px}
+  .logo{font-size:12px;margin-bottom:25px}
+  .nav-title{display:none}
+  .nav-link{font-size:11px;padding:11px 5px;text-align:center}
+  .main{margin-left:70px;padding:20px 15px}
+  .topbar h1{font-size:22px}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+
+<aside class="sidebar">
+  <div class="logo">GYM<span>FIT.</span></div>
+
+  <div class="nav-title">MAIN MENU</div>
+  <a href="/" class="nav-link">🏠 Dashboard</a>
+  <a href="/table/members" class="nav-link {% if table_name=='members' %}active{% endif %}">👥 Members</a>
+  <a href="/table/memberships" class="nav-link {% if table_name=='memberships' %}active{% endif %}">💳 Memberships</a>
+  <a href="/table/attendance" class="nav-link {% if table_name=='attendance' %}active{% endif %}">📅 Attendance</a>
+  <a href="/table/payments" class="nav-link {% if table_name=='payments' %}active{% endif %}">💰 Payments</a>
+
+  <div class="nav-title">MANAGEMENT</div>
+  <a href="/table/equipment" class="nav-link {% if table_name=='equipment' %}active{% endif %}">🏋️ Equipment</a>
+  <a href="/table/exercises" class="nav-link {% if table_name=='exercises' %}active{% endif %}">💪 Exercises</a>
+  <a href="/table/maintenance" class="nav-link {% if table_name=='maintenance' %}active{% endif %}">🔧 Maintenance</a>
+  <a href="/table/membership_plans" class="nav-link {% if table_name=='membership_plans' %}active{% endif %}">📋 Plans</a>
+
+  <div class="nav-title">TOOLS</div>
+  <a href="/ai" class="nav-link">🤖 AI Assistant</a>
+</aside>
+
+<main class="main">
+
+  <div class="topbar">
+    <div>
+      <h1>{{ table_name.replace('_',' ')|title }}</h1>
+      <p>Gym Management &amp; Database Records</p>
+    </div>
+    <div class="actions">
+      {% if table_name == 'members' %}
+        <a href="/members/add" class="btn primary">+ Add Member</a>
+      {% endif %}
+      <a href="/" class="btn secondary">⬅ Dashboard</a>
+    </div>
+  </div>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+      <div class="flash flash-{{ category if category in ['success','error'] else 'info' }}">{{ message }}</div>
+    {% endfor %}
+  {% endwith %}
+
+  <div class="hero">
+    <h2>{{ table_name.replace('_',' ')|title }} Records 📊</h2>
+    <p>View and manage your gym database records below.</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <p>MODULE</p>
+      <h2>{{ table_name.replace('_',' ')|title }}</h2>
+    </div>
+    <div class="stat">
+      <p>TOTAL RECORDS</p>
+      <h2>{{ rows|length }}</h2>
+    </div>
+    <div class="stat">
+      <p>STATUS</p>
+      <h2 style="color:#4ade80;font-size:18px">● Live</h2>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head">
+      <div>
+        <h2>Database Records</h2>
+        <p style="color:#94a3b8;font-size:12px;margin-top:5px">Showing all records from <strong>{{ table_name }}</strong></p>
+      </div>
+      {% if rows %}
+        <input class="search" id="searchInput" placeholder="🔍 Search records..." onkeyup="searchTable()">
+      {% endif %}
+    </div>
+
+    {% if rows %}
+    <div class="table-wrap">
+      <table id="dataTable">
+        <thead>
+          <tr>
+            {% for col in columns %}
+              <th>{{ col.replace('_',' ') }}</th>
+            {% endfor %}
+            {% if table_name == 'members' %}
+              <th>Actions</th>
+            {% endif %}
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in rows %}
+          <tr>
+            {% for col in columns %}
+            <td>
+              {% if col == 'status' %}
+                {% set val = row[col] if row[col] else '' %}
+                {% if val == 'Active' or val == 'Paid' %}
+                  <span class="badge badge-active">● {{ val }}</span>
+                {% elif val == 'Inactive' or val == 'Scheduled' %}
+                  <span class="badge badge-inactive">● {{ val }}</span>
+                {% elif val == 'Expired' %}
+                  <span class="badge badge-expired">● {{ val }}</span>
+                {% else %}
+                  {{ val if val else '-' }}
+                {% endif %}
+              {% else %}
+                {{ row[col] if row[col] is not none else '-' }}
+              {% endif %}
+            </td>
+            {% endfor %}
+
+            {% if table_name == 'members' %}
+            <td style="white-space:nowrap">
+              <a class="edit-btn" href="/members/edit/{{ row['member_id'] }}">✏️ Edit</a>
+              <form method="POST" action="/members/delete/{{ row['member_id'] }}"
+                    style="display:inline"
+                    onsubmit="return confirm('Are you sure you want to delete this member?')">
+                <button class="delete-btn" type="submit">🗑 Delete</button>
+              </form>
+            </td>
+            {% endif %}
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% elif columns %}
+    <div class="empty">
+      <h3>📭 No Records Found</h3>
+      <p>This table exists but has no data yet.</p>
+      {% if table_name == 'members' %}
+        <a href="/members/add" class="btn primary" style="display:inline-block;margin-top:20px">+ Add First Member</a>
+      {% endif %}
+    </div>
+    {% else %}
+    <div class="empty">
+      <h3>📭 Empty Table</h3>
+      <p>No records in this database table.</p>
+    </div>
+    {% endif %}
+  </div>
+
+</main>
+</div>
+
+<!-- CHATBOT -->
+<button class="chat-toggle" onclick="toggleChat()" title="Open Gym Assistant">🤖</button>
+
+<div class="chatbox" id="chatbox">
+  <div class="chat-header">
+    <div>
+      <h3>✦ GymFit Assistant</h3>
+      <small>Gym help assistant</small>
+    </div>
+    <button class="chat-close" onclick="toggleChat()">✕</button>
+  </div>
+
+  <div class="chat-messages" id="chatMessages">
+    <div class="msg msg-bot">Hello! I'm your GymFit Assistant 👋<br>Ask me about members, memberships, payments or gym records.</div>
+  </div>
+
+  <div class="quick-qs">
+    <button onclick="quickAsk('How can I add a member?')">➕ Add Member</button>
+    <button onclick="quickAsk('Tell me about memberships')">💳 Memberships</button>
+    <button onclick="quickAsk('How do I check payments?')">💰 Payments</button>
+    <button onclick="quickAsk('Help')">❓ Help</button>
+  </div>
+
+  <div class="chat-input">
+    <input id="chatInput" placeholder="Ask something..." onkeydown="if(event.key==='Enter') sendMessage()">
+    <button onclick="sendMessage()">Send</button>
+  </div>
+</div>
+
+<script>
+function searchTable() {
+    const filter = document.getElementById("searchInput").value.toLowerCase();
+    document.querySelectorAll("#dataTable tbody tr").forEach(row => {
+        row.style.display = row.innerText.toLowerCase().includes(filter) ? "" : "none";
+    });
+}
+
+function toggleChat() {
+    const box = document.getElementById("chatbox");
+    box.style.display = box.style.display === "block" ? "none" : "block";
+}
+
+function addMsg(text, type) {
+    const area = document.getElementById("chatMessages");
+    const div = document.createElement("div");
+    div.className = "msg msg-" + type;
+    div.textContent = text;
+    area.appendChild(div);
+    area.scrollTop = area.scrollHeight;
+}
+
+function quickAsk(text) {
+    document.getElementById("chatInput").value = text;
+    sendMessage();
+}
+
+async function sendMessage() {
+    const input = document.getElementById("chatInput");
+    const text = input.value.trim();
+    if (!text) return;
+    addMsg(text, "user");
+    input.value = "";
+    const thinking = document.createElement("div");
+    thinking.className = "msg msg-bot";
+    thinking.textContent = "Thinking...";
+    document.getElementById("chatMessages").appendChild(thinking);
+    try {
+        const res = await fetch("/ask-ai", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({question: text})
+        });
+        const data = await res.json();
+        thinking.textContent = data.answer;
+    } catch(e) {
+        thinking.textContent = "Something went wrong. Please try again.";
+    }
+    document.getElementById("chatMessages").scrollTop = 999999;
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GYMFIT | Error {{ code }}</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{background:#0b0b16;color:white;min-height:100vh;display:flex;align-items:center;justify-content:center}
+.card{text-align:center;padding:60px 40px;background:#17172b;border:1px solid #2d2d49;border-radius:24px;max-width:520px;width:90%}
+.code{font-size:80px;font-weight:800;background:linear-gradient(90deg,#a45cff,#2563eb);-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1}
+.msg{font-size:24px;margin:18px 0 12px}
+.detail{color:#9999b3;font-size:15px;margin-bottom:30px;line-height:1.6}
+.btn{display:inline-block;padding:13px 28px;background:linear-gradient(110deg,#7c3aed,#2563eb);color:white;text-decoration:none;border-radius:10px;font-weight:600;transition:.3s}
+.btn:hover{opacity:.9}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="code">{{ code }}</div>
+  <div class="msg">{{ message }}</div>
+  <p class="detail">{{ detail }}</p>
+  <a href="/" class="btn">⬅ Back to Dashboard</a>
+</div>
+</body>
+</html>

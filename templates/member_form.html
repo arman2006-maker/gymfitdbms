@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GYMFIT | {{ title }}</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{background:#0b0b16;color:white}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:245px;background:#121225;padding:30px 20px;border-right:1px solid #292943;flex-shrink:0;position:fixed;height:100vh;overflow-y:auto}
+.logo{font-size:26px;font-weight:800;color:#b58aff;margin-bottom:45px}
+.logo span{color:white}
+.nav-title{color:#777792;font-size:11px;letter-spacing:2px;margin:25px 10px 12px}
+.nav-link{display:block;text-decoration:none;color:#b9b9cc;padding:13px 14px;margin-bottom:8px;border-radius:10px;transition:.3s}
+.nav-link:hover,.nav-link.active{background:linear-gradient(90deg,#7545cf,#a45cff);color:white}
+.main{flex:1;padding:35px;margin-left:245px;min-width:0}
+.topbar{margin-bottom:30px}
+.topbar h1{font-size:30px}
+.topbar p{color:#94a3b8;margin-top:8px}
+.form-card{max-width:800px;background:#17172b;padding:35px;border-radius:20px;border:1px solid #2d2d49}
+.form-title{font-size:20px;margin-bottom:25px;color:#c49aff;border-bottom:1px solid #2d2d49;padding-bottom:15px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.field label{display:block;margin-bottom:8px;color:#94a3b8;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+.field input,.field select{width:100%;padding:13px 15px;background:#0b1120;color:white;border:1px solid #40506c;border-radius:10px;font-size:14px;transition:.3s;outline:none}
+.field input:focus,.field select:focus{border-color:#a45cff;box-shadow:0 0 0 3px #7c3aed22}
+.field select option{background:#0b1120}
+.required{color:#f87171}
+.flash{padding:13px 16px;border-radius:10px;margin-bottom:20px;font-size:14px}
+.flash-error{background:#450a0a;color:#fca5a5;border:1px solid #991b1b}
+.flash-success{background:#14532d;color:#bbf7d0;border:1px solid #166534}
+.flash-info{background:#1e3a5f;color:#bfdbfe}
+.btn-row{display:flex;align-items:center;gap:15px;margin-top:28px;flex-wrap:wrap}
+.save-btn{padding:14px 28px;background:linear-gradient(90deg,#7c3aed,#2563eb);color:white;border:none;border-radius:10px;cursor:pointer;font-weight:700;font-size:15px;transition:.3s}
+.save-btn:hover{opacity:.9;transform:translateY(-1px)}
+.cancel-link{color:#c4b5fd;text-decoration:none;font-size:14px}
+.cancel-link:hover{color:#e9d5ff}
+@media(max-width:768px){
+  .sidebar{width:70px;padding:20px 8px}
+  .logo{font-size:12px;margin-bottom:25px}
+  .nav-title{display:none}
+  .nav-link{font-size:11px;padding:11px 5px;text-align:center}
+  .main{margin-left:70px;padding:20px 15px}
+  .form-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+
+<aside class="sidebar">
+  <div class="logo">GYM<span>FIT.</span></div>
+  <div class="nav-title">MAIN MENU</div>
+  <a href="/" class="nav-link">🏠 Dashboard</a>
+  <a href="/table/members" class="nav-link active">👥 Members</a>
+  <a href="/table/memberships" class="nav-link">💳 Memberships</a>
+  <a href="/table/attendance" class="nav-link">📅 Attendance</a>
+  <a href="/table/payments" class="nav-link">💰 Payments</a>
+  <div class="nav-title">MANAGEMENT</div>
+  <a href="/table/equipment" class="nav-link">🏋️ Equipment</a>
+  <a href="/table/exercises" class="nav-link">💪 Exercises</a>
+  <a href="/table/maintenance" class="nav-link">🔧 Maintenance</a>
+  <a href="/table/membership_plans" class="nav-link">📋 Plans</a>
+  <div class="nav-title">TOOLS</div>
+  <a href="/ai" class="nav-link">🤖 AI Assistant</a>
+</aside>
+
+<main class="main">
+
+  <div class="topbar">
+    <h1>{{ title }}</h1>
+    <p>Gym Management System / Members / {{ title }}</p>
+  </div>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+      <div class="flash flash-{{ category if category in ['success','error'] else 'info' }}">{{ message }}</div>
+    {% endfor %}
+  {% endwith %}
+
+  <div class="form-card">
+    <div class="form-title">👤 Member Information</div>
+
+    <form method="POST">
+      <div class="form-grid">
+
+        <div class="field">
+          <label>Full Name <span class="required">*</span></label>
+          <input name="full_name" required placeholder="e.g. Arman Khan"
+            value="{{ member.full_name if member else '' }}">
+        </div>
+
+        <div class="field">
+          <label>Phone Number</label>
+          <input name="phone" maxlength="15" placeholder="e.g. +91-9876543210"
+            value="{{ member.phone if member and member.phone else '' }}">
+        </div>
+
+        <div class="field">
+          <label>Email Address</label>
+          <input type="email" name="email" placeholder="e.g. arman@email.com"
+            value="{{ member.email if member and member.email else '' }}">
+        </div>
+
+        <div class="field">
+          <label>Gender</label>
+          <select name="gender">
+            <option value="">— Select Gender —</option>
+            {% for g in ['Male','Female','Other'] %}
+            <option value="{{ g }}"
+              {% if member and member.gender == g %}selected{% endif %}>
+              {{ g }}
+            </option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Date of Birth</label>
+          <input type="date" name="date_of_birth"
+            value="{{ member.date_of_birth.strftime('%Y-%m-%d') if member and member.date_of_birth else '' }}">
+        </div>
+
+        <div class="field">
+          <label>Join Date <span class="required">*</span></label>
+          <input type="date" name="join_date" required
+            value="{{ member.join_date.strftime('%Y-%m-%d') if member and member.join_date else '' }}">
+        </div>
+
+        <div class="field">
+          <label>Membership Status</label>
+          <select name="status">
+            {% for s in ['Active','Inactive','Expired'] %}
+            <option value="{{ s }}"
+              {% if member and member.status == s %}selected
+              {% elif not member and s == 'Active' %}selected{% endif %}>
+              {{ s }}
+            </option>
+            {% endfor %}
+          </select>
+        </div>
+
+      </div>
+
+      <div class="btn-row">
+        <button type="submit" class="save-btn">💾 Save Member</button>
+        <a href="/table/members" class="cancel-link">✕ Cancel</a>
+      </div>
+    </form>
+  </div>
+
+</main>
+</div>
+</body>
+</html>
